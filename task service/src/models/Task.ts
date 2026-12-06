@@ -12,8 +12,9 @@ export class Task extends Model {
     @Column(DataType.INTEGER)
     declare id: number
 
+    // TEXT: a descrição pode passar de 255 caracteres (limite na validação: 1500)
     @AllowNull(false)
-    @Column(DataType.STRING)
+    @Column(DataType.TEXT)
     declare content: string
 
     @AllowNull(false)

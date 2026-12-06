@@ -5,8 +5,8 @@ import { validateFiles } from '../utils/attachments'
 import { addDays, formatDayLabel, todayInput } from '../utils/date'
 import AttachmentField from './AttachmentField'
 
-// Limite da coluna "content" (STRING = VARCHAR(255)) no model Task do back
-const MAX_CONTENT = 255
+// Mesmo limite da validação do back (task-validators.ts); a coluna é TEXT
+const MAX_CONTENT = 1500
 
 const DEFAULT_VALUES = {
     content: '',

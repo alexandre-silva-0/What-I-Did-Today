@@ -4,6 +4,26 @@ import { Task } from "../models/Task.js";
 import { toLocalDate } from "../helpers/date.js";
 
 /**
+ * Coluna "content" da tarefa como TEXT.
+ *
+ * Ela nasceu como STRING (VARCHAR(255)) e o sync() não altera colunas que já
+ * existem. Num banco antigo, converte para TEXT; nos outros, não faz nada.
+ */
+export const ensureTaskContentText = async () => {
+    const queryInterface = database.getQueryInterface()
+    const columns = await queryInterface.describeTable('task')
+    const type = String(columns.content?.type ?? '').toUpperCase()
+
+    if (type.startsWith('VARCHAR')) {
+        await queryInterface.changeColumn('task', 'content', {
+            type: DataType.TEXT,
+            allowNull: false,
+        })
+        console.log('Coluna "content" da tabela task convertida para TEXT')
+    }
+}
+
+/**
  * Coluna "date" da tarefa (dia em que ela aconteceu).
  *
  * O sync() só cria tabelas novas; ele não adiciona colunas em tabelas que já

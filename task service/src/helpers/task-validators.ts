@@ -3,7 +3,7 @@ import { getAttachmentById, getTaskById } from "../repositories/TaskRepository.j
 import { atLeastOneFieldRule, existingIdRule } from "./common-validators.js";
 import { todayLocal } from "./date.js";
 
-const MAX_CONTENT = 255
+const MAX_CONTENT = 1500
 
 // "HH:MM" ou "HH:MM:SS", de 00:00 a 23:59
 const TIME_REGEX = /^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/
